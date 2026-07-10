@@ -1,5 +1,7 @@
-const CLAUDE_API_KEY = 'YOUR_CLAUDE_API_KEY';
-const CLAUDE_API_URL = 'https://api.anthropic.com/v1/messages';
+const CLAUDE_API_URL = process.env.EXPO_PUBLIC_CLAUDE_PROXY_URL
+  || (typeof window !== 'undefined'
+    ? '/api/claude'
+    : 'https://ai-book-maker-mobile.vercel.app/api/claude');
 
 export interface ClaudeMessage {
   role: 'user' | 'assistant';
@@ -11,9 +13,7 @@ export const callClaudeAPI = async (messages: ClaudeMessage[]) => {
     const response = await fetch(CLAUDE_API_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': CLAUDE_API_KEY,
-        'anthropic-version': '2023-06-01'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'claude-3-sonnet-20240229',
